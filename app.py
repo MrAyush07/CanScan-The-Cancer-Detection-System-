@@ -30,7 +30,7 @@ if uploaded_file is not None:
 
     col1, col2 = st.columns(2)
     with col1:
-        st.image(original, caption="Uploaded Image", width=350)
+        st.image(np.array(original), caption="Uploaded Image")
 
     # IMPORTANT: Raw 0-255 pixels. No /255, no preprocess_input.
     image = original.resize(IMAGE_SIZE)
@@ -58,7 +58,7 @@ if uploaded_file is not None:
         overlay_rgb = cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB)
 
     with col2:
-        st.image(overlay_rgb, caption="Grad-CAM Heatmap Overlay", width=350)
+        st.image(overlay_rgb, caption="Grad-CAM Heatmap Overlay")
 
     st.markdown("---")
     st.subheader("📋 Analysis Results")
