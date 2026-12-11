@@ -58,13 +58,16 @@ if uploaded_file is not None:
 
     # Display images
         # Display images
+        # Display images using simple markdown/HTML to avoid Streamlit ASGI bugs
     col1, col2 = st.columns(2)
     with col1:
-        st.image(original, caption="Uploaded Image", use_container_width=True)
+        st.write("Uploaded Image")
+        st.image(original)
     with col2:
-        # Convert BGR (OpenCV) to RGB (PIL) for display
+        st.write("Grad-CAM Heatmap")
+        # Ensure it's a PIL image for st.image
         overlay_pil = Image.fromarray(cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB))
-        st.image(overlay_pil, caption="Grad-CAM Heatmap", use_container_width=True)
+        st.image(overlay_pil)
 
     st.markdown("---")
     st.subheader("📋 Analysis Results")
