@@ -57,11 +57,14 @@ if uploaded_file is not None:
         overlay_rgb = cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB)
 
     # Display images
+        # Display images
     col1, col2 = st.columns(2)
     with col1:
         st.image(original, caption="Uploaded Image", use_container_width=True)
     with col2:
-        st.image(overlay_rgb, caption="Grad-CAM Heatmap", use_container_width=True)
+        # Convert BGR (OpenCV) to RGB (PIL) for display
+        overlay_pil = Image.fromarray(cv2.cvtColor(overlay, cv2.COLOR_BGR2RGB))
+        st.image(overlay_pil, caption="Grad-CAM Heatmap", use_container_width=True)
 
     st.markdown("---")
     st.subheader("📋 Analysis Results")
