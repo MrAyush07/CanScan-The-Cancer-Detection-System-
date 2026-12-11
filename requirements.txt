@@ -2,5 +2,5 @@ tensorflow==2.15.1
 numpy==1.26.4
 Pillow
 opencv-python-headless==4.11.0.86
-streamlit==1.36.0
-web3
+streamlit
+web3==6.20.1
